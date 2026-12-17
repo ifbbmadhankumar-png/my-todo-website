@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks | Productivity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <div>
+                <p class="eyebrow">PERSONAL PRODUCTIVITY</p>
+                <h1>My Tasks<span>.</span></h1>
+                <p class="subtitle">Stay focused. Get things done.</p>
+            </div>
+            <div class="date" id="currentDate"></div>
+        </header>
+
+        <section class="task-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Today's tasks</h2>
+                    <p>Manage your daily activities</p>
+                </div>
+                <div class="task-count" id="taskCount">0 tasks</div>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What needs to be done?"
+                    maxlength="200"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="addButton">Add task +</button>
+            </form>
+
+            <div class="filters">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="pending">Pending</button>
+                <button class="filter" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <p class="loading">Loading tasks...</p>
+            </div>
+
+            <div class="footer">
+                <span id="remainingCount">0 remaining</span>
+                <span>Built with Flask + SQLite</span>
+            </div>
+
+        </section>
+
+        <p class="copyright">MAKE EVERY DAY COUNT.</p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
